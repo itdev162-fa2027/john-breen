@@ -10,7 +10,11 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<DataContext>();
 
 // 2. Register controller services so your API routes work
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
+    });
 
 // 3. Add CORS services to allow your React application connection
 builder.Services.AddCors(options =>
