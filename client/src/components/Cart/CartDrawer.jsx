@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./CartDrawer.css";
 
 function CartDrawer({ isOpen, onClose, cartItems, onUpdateQuantity, onRemove, onClear, total }) {
@@ -40,7 +41,13 @@ function CartDrawer({ isOpen, onClose, cartItems, onUpdateQuantity, onRemove, on
           <div className="cart-footer">
             <h3>Total: ${total.toFixed(2)}</h3>
             <button className="clear-btn" onClick={onClear}>Clear Everything</button>
-            <button className="checkout-btn">Checkout</button>
+            <Link
+              to="/checkout"
+              className="checkout-link"
+              onClick={onClose}
+            >
+              Proceed to Checkout
+            </Link>
           </div>
         )}
       </div>
@@ -49,3 +56,4 @@ function CartDrawer({ isOpen, onClose, cartItems, onUpdateQuantity, onRemove, on
 }
 
 export default CartDrawer;
+
