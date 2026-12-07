@@ -2,3 +2,6 @@ appsettings.Development.json
 *.db
 *.db-shm
 *.db-wal
+
+[Bb]in/
+[Oo]bj/
