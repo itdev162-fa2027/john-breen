@@ -1,9 +1,9 @@
-import { useState, startTransition } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { createOrder } from "../../services/api";
+import { createCheckoutSession } from "../../services/api";
 import "./Checkout.css";
 
-function Checkout({ cartItems, cartTotal, clearCart }) {
+function Checkout({ cartItems, cartTotal }) {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
@@ -30,17 +30,14 @@ function Checkout({ cartItems, cartTotal, clearCart }) {
     setError(null);
 
     try {
-      // Create order via API
-      const order = await createOrder(email, cartItems);
+      // Create a Stripe Checkout session for the cart
+      const session = await createCheckoutSession(email, cartItems);
 
-      // Clear the cart and go to the success page in one update
-      startTransition(() => {
-        clearCart();
-        navigate(`/order/success?orderId=${order.id}`);
-      });
+      // Send the browser to Stripe's payment page
+      window.location.href = session.url;
     } catch (err) {
-      console.error("Order creation error:", err);
-      setError(err.message || "Failed to create order. Please try again.");
+      console.error("Checkout error:", err);
+      setError(err.message || "Failed to start checkout. Please try again.");
       setLoading(false);
     }
   };
@@ -112,7 +109,7 @@ function Checkout({ cartItems, cartTotal, clearCart }) {
               className="place-order-button"
               disabled={loading}
             >
-              {loading ? "Processing..." : "Place Order"}
+              {loading ? "Redirecting to payment..." : "Proceed to Payment"}
             </button>
           </form>
         </div>

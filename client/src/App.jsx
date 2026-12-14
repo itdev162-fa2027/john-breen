@@ -1,11 +1,12 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import ProductList from "./components/ProductList";
 import ProductDetail from "./components/ProductDetail";
 import CartDrawer from "./components/Cart/CartDrawer";
 import CartButton from "./components/Cart/CartButton";
 import Checkout from "./components/Checkout/Checkout";
 import OrderSuccess from "./components/Checkout/OrderSuccess";
+import CheckoutCancelled from "./components/Checkout/CheckoutCancelled";
 
 function App() {
   // Load saved cart items from localStorage on first load
@@ -60,9 +61,9 @@ function App() {
     );
   };
 
-  const clearCart = () => {
+  const clearCart = useCallback(() => {
     setCartItems([]);
-  };
+  }, []);
 
   const getCartTotal = () => {
     return cartItems.reduce((total, item) => {
@@ -97,11 +98,14 @@ function App() {
               <Checkout
                 cartItems={cartItems}
                 cartTotal={getCartTotal()}
-                clearCart={clearCart}
               />
             }
           />
-          <Route path="/order/success" element={<OrderSuccess />} />
+          <Route
+            path="/order/success"
+            element={<OrderSuccess clearCart={clearCart} />}
+          />
+          <Route path="/checkout/cancelled" element={<CheckoutCancelled />} />
         </Routes>
       </main>
 
